@@ -525,112 +525,23 @@ $(document).ready(function () {
 
   /* Matching Dropdown Activity */
   $("#matching_dropdown, .matching_dropdown").on("submit", function (e) {
-    e.preventDefault();
+  e.preventDefault();
 
-    const $form = $(this);
-    const $questions = $form.children(".question_wrapper");
+  const answersTable = document.getElementById("answers-table");
+  const selects = this.querySelectorAll("select");
+  const unanswered = Array.from(selects).filter((s) => s.value === "");
 
-    if (!$form.hasClass("no-icons")) {
-      $questions.each(function () {
-        const $question = $(this);
-        const correctAnswer = $question.find("label").data("answer");
-        const selectedAnswer = $question.find("select").val();
+  if (unanswered.length > 0) {
+    answersTable.classList.add("hidden");
+    alert("Please select a response for every question before continuing.");
+    unanswered[0].focus();
+    return;
+  }
 
-        // Add feedback icon only if it doesn't already exist
-        if (!$question.children(".feedback-icon").length) {
-          const $feedbackIcon = $("<div>", {
-            class:
-              "feedback-icon flex shrink-0 justify-center items-center w-16 h-16 rounded-full mx-auto mb-4 md:mb-0 md:mr-8 hidden",
-          }).append(
-            $("<img>", {
-              class: "w-1/2 h-auto",
-            })
-          );
-          $question.prepend($feedbackIcon);
-        }
-
-        const $icon = $question.find(".feedback-icon>img");
-        const $feedbackContainer = $question.children(".feedback-icon");
-
-        const answersTable = document.getElementById("answers-table");
-            const selects = this.querySelectorAll("select");
-            const unanswered = Array.from(selects).filter((s) => s.value === "");
-
-            if (unanswered.length > 0) {
-              answersTable.classList.add("hidden");
-              alert("Please select a response for every question before continuing.");
-              unanswered[0].focus();
-              return;
-            } else {
-              //answersTable.classList.remove("hidden");
-              answersTable.removeAttribute("aria-hidden");
-              answersTable.setAttribute("tabindex", "-1");
-              answersTable.focus();
-            }
-
-        if (selectedAnswer == correctAnswer) {
-          if ($("body").hasClass("spanish")) {
-            $icon
-              .attr(
-                "src",
-                "https://mv-2022-theme.netlify.app/assets/images/icons/checkmark-icon.png"
-              )
-              .attr("alt", "Respuesta Correcta");
-          } else {
-            $icon
-              .attr(
-                "src",
-                "https://mv-2022-theme.netlify.app/assets/images/icons/checkmark-icon.png"
-              )
-              .attr("alt", "Correct Answer");
-          }
-          $feedbackContainer
-            .removeClass("bg-ada-orange hidden")
-            .addClass("bg-ada-green");
-        } else {
-          if ($("body").hasClass("spanish")) {
-            $icon
-              .attr(
-                "src",
-                "https://mv-2022-theme.netlify.app/assets/images/icons/x-icon.png"
-              )
-              .attr("alt", "Respuesta Incorrecta");
-          } else {
-            $icon
-              .attr(
-                "src",
-                "https://mv-2022-theme.netlify.app/assets/images/icons/x-icon.png"
-              )
-              .attr("alt", "Incorrect Answer");
-          }
-          $feedbackContainer
-            .removeClass("bg-ada-green hidden")
-            .addClass("bg-ada-orange");
-        }
-
-        $feedbackContainer.removeClass("hidden");
-
-        
-      });
-    } else if ($form.hasClass("no-icons")) {
-      console.log("has no icons class");
-      const answersTable = document.getElementById("answers-table");
-            const selects = this.querySelectorAll("select");
-            const unanswered = Array.from(selects).filter((s) => s.value === "");
-
-            if (unanswered.length > 0) {
-              answersTable.classList.add("hidden");
-              alert("Please select a response for every question before continuing.");
-              unanswered[0].focus();
-              return;
-            } else {
-              //answersTable.classList.remove("hidden");
-              answersTable.removeAttribute("aria-hidden");
-              answersTable.setAttribute("tabindex", "-1");
-              answersTable.focus();
-            }
-    }
-  });
+  answersTable.removeAttribute("aria-hidden");
+  answersTable.setAttribute("tabindex", "-1");
+  answersTable.focus();
+});
 
   $("a#display-answers").attr("tabindex", 0);
   $("button#display-answers").attr("tabindex", 0);
