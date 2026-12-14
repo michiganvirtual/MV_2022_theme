@@ -537,7 +537,7 @@ $(document).ready(function () {
   const unanswered = Array.from(selects).filter((s) => s.value === "");
 
   if (unanswered.length > 0) {
-    answersTable.classList.add("hidden");
+    if (answersTable) answersTable.classList.add("hidden");
 
     alert(
       isSpanish
@@ -601,11 +601,13 @@ $(document).ready(function () {
     });
   }
 
-  // Reveal and focus the answers table
-  // answersTable.classList.remove("hidden");
-  answersTable.removeAttribute("aria-hidden");
-  answersTable.setAttribute("tabindex", "-1");
-  answersTable.focus();
+  // Reveal and focus the feedback panel
+  if (answersTable) {
+    answersTable.classList.remove("hidden");
+    answersTable.removeAttribute("aria-hidden");
+    answersTable.setAttribute("tabindex", "-1");
+    answersTable.focus();
+  }
 });
 
   $("a#display-answers").attr("tabindex", 0);
