@@ -227,6 +227,46 @@ table tbody tr {
   transform: rotateY(180deg);
 }
 
+/* Print: browsers don't reliably honor backface-visibility or 3D transforms
+   when printing, so the pre-rotated back printed mirrored over the front.
+   Flatten the card and stack the back below the front. */
+@media print {
+  .flip-card-inner,
+  .flip-card:hover .flip-card-inner,
+  .flipped {
+    transform: none !important;
+    transition: none !important;
+    transform-style: flat !important;
+    display: block !important;
+  }
+
+  .flip-card-front,
+  .flip-card-back {
+    transform: none !important;
+    backface-visibility: visible !important;
+    -webkit-backface-visibility: visible !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Join front + back into one block */
+  .flip-card-front {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+  }
+  .flip-card-back {
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .flip-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
 /*Slider Styles*/
 /*!
  * jQuery UI Slider 1.13.2
